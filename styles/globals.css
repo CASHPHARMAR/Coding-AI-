@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b1220;
+  --panel: rgba(15, 23, 42, 0.7);
+  --accent: #60a5fa;
+}
+
+html, body, #__next { height: 100%; }
+body { background: radial-gradient(1200px 600px at 70% -10%, rgba(56, 189, 248, 0.15), transparent 60%), var(--bg); color: white; }
+
+.glass {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn {
+  @apply px-3 py-2 rounded-md bg-base-700 hover:bg-base-600 transition-colors; 
+}
