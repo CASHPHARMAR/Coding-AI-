@@ -5,12 +5,18 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#60a5fa" />
-        <link rel="icon" href="/icons/icon-192.png" />
+        <meta name="theme-color" content="#3b82f6" />
       </Head>
       <body>
         <Main />
         <NextScript />
+        <script dangerouslySetInnerHTML={{ __html: `
+          if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+              navigator.serviceWorker.register('/sw.js');
+            });
+          }
+        `}} />
       </body>
     </Html>
   );

@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  swcMinify: true,
   experimental: {
-    serverActions: false
+    instrumentationHook: false
   },
   headers: async () => [
     {
