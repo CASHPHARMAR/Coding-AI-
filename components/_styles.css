@@ -1,0 +1,3 @@
+.btn{ @apply bg-primary-500 hover:bg-primary-600 text-white rounded px-3 py-1;}
+.btn-ghost{ @apply bg-transparent hover:bg-white/10 text-white rounded px-3 py-1; }
+.btn-xs{ @apply text-xs px-2 py-0.5; }
