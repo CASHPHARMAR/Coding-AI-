@@ -1,23 +1,21 @@
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-});
-
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
-  clients.claim();
+  event.waitUntil(clients.claim());
 });
 
 self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
-  event.respondWith(
-    caches.open('cv-cache-v1').then(async (cache) => {
-      const cached = await cache.match(request);
-      if (cached) return cached;
-      const response = await fetch(request).catch(() => undefined);
-      if (response && response.status === 200 && request.url.startsWith(self.location.origin)) {
-        cache.put(request, response.clone());
-      }
-      return response || new Response('', { status: 504, statusText: 'offline' });
-    })
-  );
+  const url = new URL(event.request.url);
+  if (url.origin === location.origin) {
+    event.respondWith(
+      caches.open('codeverse-cache').then(async (cache) => {
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        const resp = await fetch(event.request);
+        if (event.request.method === 'GET' && resp.status === 200) {
+          cache.put(event.request, resp.clone());
+        }
+        return resp;
+      })
+    );
+  }
 });
